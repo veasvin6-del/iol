@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUPP Telecome Leb - IoT Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="mobile-app">
+
+    <!-- Header -->
+    <header>
+        <i class="fas fa-bars menu-btn"></i>
+        <h1>IOT Weather Dashboard</h1>
+        <div class="profile-trigger" onclick="togglePopup()">
+            <img src="https://i.pravatar.cc/150?u=iot" alt="User">
+        </div>
+    </header>
+
+    <!-- Dashboard Gauges -->
+    <main class="dashboard-grid">
+        <div class="gauge-box blue">
+            <div class="gauge-inner">
+                <i class="fas fa-thermometer-half"></i>
+                <h2 id="temp-val">--°C</h2>
+                <p>Temperature</p>
+            </div>
+        </div>
+        <div class="gauge-box green">
+            <div class="gauge-inner">
+                <i class="fas fa-droplet"></i>
+                <h2 id="hum-val">--%</h2>
+                <p>Humidity</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Terminal & Action Buttons -->
+    <section class="control-center">
+        <div class="status-card">
+            <h3>Terminal</h3>
+            <div class="terminal-display" id="terminal">
+                <p>> System initialized...</p>
+            </div>
+            <div class="input-group">
+                <input type="text" id="botInput" placeholder="Send command...">
+                <button onclick="handleCommand()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="btn-toggle" onclick="sendCommand('LIGHT')">Toggle LED</button>
+            <button class="btn-toggle fan" onclick="sendCommand('FAN')">Toggle Fan</button>
+        </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-box">
+        <h3>Environmental Trends</h3>
+        <canvas id="liveChart"></canvas>
+    </section>
+
+    <!-- Profile & Device Settings Popup -->
+    <div id="profilePopup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close" onclick="togglePopup()">&times;</span>
+            <h3>Profile & Device Settings</h3>
+
+            <!-- User Info -->
+            <div class="user-info">
+                <label for="userName">Name:</label>
+                <input type="text" id="userName" value="B SL O 😘">
+                <label for="userEmail">Email:</label>
+                <input type="email" id="userEmail" value="vin@example.com">
+            </div>
+
+            <!-- Device Info -->
+            <div class="device-info">
+                <label for="deviceName">Device:</label>
+                <input type="text" id="deviceName" value="ESP32-WROOM-32">
+                <label for="deviceRegion">Region:</label>
+                <input type="text" id="deviceRegion" value="Global/Asia">
+                <label for="deviceFirmware">Firmware:</label>
+                <input type="text" id="deviceFirmware" value="v1.0.0">
+            </div>
+
+            <!-- Connect Buttons -->
+            <div class="connect-buttons">
+                <button onclick="connectWiFi()"><i class="fas fa-wifi"></i> Connect Wi-Fi</button>
+                <button onclick="connectBluetooth()"><i class="fas fa-bluetooth"></i> Connect Bluetooth</button>
+            </div>
+
+            <p id="connectionStatus"></p>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+/* ============================
+   1. GLOBAL RESET & BASE
+   ============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif; /* Slightly nicer font stack */
+}
+
+body {
+    background: #f4f4f4;
+    min-height: 100vh;
+}
+
+/* Main Container - Default is Mobile Style */
+.mobile-app {
+    width: 100%;
+    max-width: 480px; /* Constrained for mobile view */
+    margin: 0 auto;
+    background: #f9f9f9;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+/* ============================
+   2. HEADER
+   ============================ */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #007bff;
+    color: #fff;
+    padding: 15px 20px;
+    border-bottom: 2px solid #0056b3;
+    position: sticky; /* Keeps header at top on scroll */
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.profile-trigger img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: transform 0.2s;
+}
+
+.profile-trigger img:hover {
+    transform: scale(1.1);
+}
+
+/* ============================
+   3. DASHBOARD (GAUGES)
+   ============================ */
+.dashboard-grid {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.gauge-box {
+    flex: 1 1 45%; /* Two per row on mobile */
+    background: #fff;
+    padding: 20px 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gauge-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.gauge-inner i {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+    color: #007bff;
+}
+
+.gauge-inner h2 {
+    margin: 5px 0;
+    font-size: 22px;
+    color: #333;
+}
+
+/* ============================
+   4. TERMINAL & CONTROLS
+   ============================ */
+.control-center {
+    padding: 0 15px 15px 15px;
+}
+
+.status-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+}
+
+.terminal-display {
+    background: #1e1e1e;
+    color: #0f0;
+    padding: 15px;
+    height: 150px;
+    overflow-y: auto;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1px solid #333;
+}
+
+/* Inputs */
+.input-group {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px 0 0 6px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.input-group button {
+    padding: 10px 20px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.input-group button:hover {
+    background: #0056b3;
+}
+
+/* Action Buttons Grid */
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2x2 grid on mobile */
+    gap: 10px;
+}
+
+.action-buttons button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.action-buttons button:hover {
+    background: #0056b3;
+}
+
+/* ============================
+   5. CHART
+   ============================ */
+.chart-box {
+    background: #fff;
+    margin: 0 15px 15px 15px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    min-height: 200px; /* Placeholder height */
+}
+
+/* ============================
+   6. POPUP (MODAL)
+   ============================ */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px); /* Nice blur effect */
+}
+
+.popup-overlay.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.popup-content .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+
+.user-info input, .device-info input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.user-info label, .device-info label {
+    font-weight: 600;
+    display: block;
+    text-align: left;
+    color: #555;
+    font-size: 14px;
+}
+
+.connect-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.connect-buttons button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================
+   7. DESKTOP / TABLET VERSION
+   ============================ */
+@media (min-width: 900px) {
+
+    /* Unlock width for desktop */
+    .mobile-app {
+        max-width: 1200px;
+        margin: 20px auto;
+        border-radius: 15px;
+        padding-bottom: 20px;
+        /* Turn the main container into a Grid */
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Split into Left/Right cols */
+        gap: 20px;
+        align-items: start;
+    }
+
+    /* Header spans full width */
+    header {
+        grid-column: 1 / -1;
+        border-radius: 15px 15px 0 0;
+    }
+
+    /* Dashboard (Gauges) spans full width */
+    .dashboard-grid {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+
+    /* 4 Gauges in a row instead of 2 */
+    .gauge-box {
+        flex: 1 1 20%; 
+    }
+
+    /* Left Column: Controls */
+    .control-center {
+        grid-column: 1 / 2;
+        margin: 0;
+        padding: 0 0 0 20px; /* Adjust padding */
+    }
+
+    /* Right Column: Charts */
+    .chart-box {
+        grid-column: 2 / 3;
+        margin: 0;
+        margin-right: 20px;
+        height: 100%; /* Match height of controls */
+    }
+
+    /* Larger terminal on desktop */
+    .terminal-display {
+        height: 200px;
+    }
+}
